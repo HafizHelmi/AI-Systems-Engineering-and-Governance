@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest -v
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the API and the web app
+        run: docker compose up --build --detach --wait --wait-timeout 180
+      - name: Show that both containers are healthy
+        run: docker compose ps
+      - name: Valid request must return 200
+        run: |
+          code=$(curl -s -o reply.json -w "%{http_code}" -H "Content-Type: application/json" \
+            -d @data/request_valid.json http://localhost:8000/predict/custom/classification)
+          echo "Status $code"; cat reply.json; test "$code" = 200
+      - name: Invalid request must return 422
+        run: |
+          code=$(curl -s -o reply.json -w "%{http_code}" -H "Content-Type: application/json" \
+            -d @data/request_invalid.json http://localhost:8000/predict/custom/classification)
+          echo "Status $code"; cat reply.json; test "$code" = 422
+      - name: Show the logs if something failed
+        if: failure()
+        run: docker compose logs
