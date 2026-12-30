@@ -1,0 +1,22 @@
+{
+  "features": {
+    "Compactness": 95,
+    "Circularity": 48,
+    "Distance circularity": 83,
+    "Radius ratio": 178,
+    "Axis aspect ratio": 72,
+    "Max length aspect ratio": 10,
+    "Scatter ratio": 162,
+    "Elongatedness": 42,
+    "Axis rectangularity": 20,
+    "Max length rectangularity": 159,
+    "Variance major axis": 176,
+    "Variance minor axis": 379,
+    "Radius of gyration": 184,
+    "Skewness major axis": 70,
+    "Skewness minor axis": 6,
+    "Kurtosis minor axis": 16,
+    "Kurtosis major axis": 187,
+    "Hollows ratio": 197
+  }
+}

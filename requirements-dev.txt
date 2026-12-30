@@ -1,0 +1,7 @@
+# Everything needed on your own computer: training, tests and figures
+-r requirements.txt
+mlflow==3.19.0
+matplotlib==3.11.2
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.8

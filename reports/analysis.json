@@ -1,0 +1,272 @@
+{
+ "odd": {
+  "rows": 8,
+  "by_vehicle": {
+   "van": 6,
+   "bus": 2
+  },
+  "odd_range": [
+   43.0,
+   55.0
+  ],
+  "normal_max": 25.0,
+  "missing": 0,
+  "duplicates": 0,
+  "std_with": 4.601216661132589,
+  "std_without": 2.298810236660673
+ },
+ "class_counts": {
+  "saab": 217,
+  "bus": 216,
+  "opel": 212,
+  "van": 193
+ },
+ "elongatedness": {
+  "bus": {
+   "q1": 35.75,
+   "median": 43.5,
+   "q3": 45.0
+  },
+  "van": {
+   "q1": 44.0,
+   "median": 47.0,
+   "q3": 52.0
+  },
+  "opel": {
+   "q1": 31.0,
+   "median": 35.0,
+   "q3": 44.0
+  },
+  "saab": {
+   "q1": 32.0,
+   "median": 36.0,
+   "q3": 43.0
+  }
+ },
+ "largest_car_gap": [
+  "Compactness",
+  0.2561338787133493
+ ],
+ "van_gap_elongatedness": 1.512366025943354,
+ "strongest_pairs": {
+  "Scatter ratio / Elongatedness": -0.9733436515835215,
+  "Elongatedness / Variance major axis": -0.9658375845302678,
+  "Elongatedness / Variance minor axis": -0.9564852216001958,
+  "Elongatedness / Axis rectangularity": -0.9505001672556304,
+  "Circularity / Max length rectangularity": 0.9665391945758366,
+  "Axis rectangularity / Variance major axis": 0.9690877460883273,
+  "Variance major axis / Variance minor axis": 0.9804317493851954,
+  "Scatter ratio / Variance major axis": 0.9813967529227879,
+  "Scatter ratio / Axis rectangularity": 0.9921304424291802,
+  "Axis rectangularity / Variance minor axis": 0.9924245438980246,
+  "Scatter ratio / Variance minor axis": 0.9963284430382243
+ },
+ "split": [
+  670,
+  168
+ ],
+ "comparison": {
+  "logistic": {
+   "repeated_cv": 0.784776119402985,
+   "sd": 0.027937172933991967,
+   "test": 0.8154761904761905,
+   "test_grouped": 0.9583333333333334
+  },
+  "random_forest": {
+   "repeated_cv": 0.745671641791045,
+   "sd": 0.03350206052918973,
+   "test": 0.7321428571428571,
+   "test_grouped": 0.9583333333333334
+  },
+  "svm C=1": {
+   "repeated_cv": 0.7649253731343285,
+   "sd": 0.02620455203892454,
+   "test": 0.7857142857142857,
+   "test_grouped": 0.9702380952380952
+  },
+  "svm C=10": {
+   "repeated_cv": 0.8094029850746267,
+   "sd": 0.029407530522207556,
+   "test": 0.8392857142857143,
+   "test_grouped": 0.9821428571428571
+  },
+  "svm C=100": {
+   "repeated_cv": 0.8213432835820896,
+   "sd": 0.029377214253720137,
+   "test": 0.875,
+   "test_grouped": 0.9821428571428571
+  },
+  "svm C=1000": {
+   "repeated_cv": 0.8122388059701493,
+   "sd": 0.03052813506454409,
+   "test": 0.8333333333333334,
+   "test_grouped": 0.9761904761904762
+  }
+ },
+ "all_rows_cv": {
+  "with_odd": 0.8345046989209886,
+  "without_odd": 0.8300613059595094
+ },
+ "confusion": [
+  [
+   43,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   39,
+   0,
+   0
+  ],
+  [
+   1,
+   2,
+   29,
+   10
+  ],
+  [
+   0,
+   0,
+   8,
+   36
+  ]
+ ],
+ "report": {
+  "bus": {
+   "precision": 0.9772727272727273,
+   "recall": 1.0,
+   "f1-score": 0.9885057471264368,
+   "support": 43.0
+  },
+  "opel": {
+   "precision": 0.7837837837837838,
+   "recall": 0.6904761904761905,
+   "f1-score": 0.7341772151898734,
+   "support": 42.0
+  },
+  "saab": {
+   "precision": 0.782608695652174,
+   "recall": 0.8181818181818182,
+   "f1-score": 0.8,
+   "support": 44.0
+  },
+  "van": {
+   "precision": 0.9512195121951219,
+   "recall": 1.0,
+   "f1-score": 0.975,
+   "support": 39.0
+  },
+  "accuracy": 0.875,
+  "macro avg": {
+   "precision": 0.8737211797259518,
+   "recall": 0.8771645021645021,
+   "f1-score": 0.8744207405790776,
+   "support": 168.0
+  },
+  "weighted avg": {
+   "precision": 0.8718689867616166,
+   "recall": 0.875,
+   "f1-score": 0.8724177985976873,
+   "support": 168.0
+  }
+ },
+ "limits": {
+  "train_oof": {
+   "0.00": {
+    "referred": 0,
+    "wrong_accepted": 18
+   },
+   "0.50": {
+    "referred": 6,
+    "wrong_accepted": 17
+   },
+   "0.60": {
+    "referred": 30,
+    "wrong_accepted": 6
+   },
+   "0.70": {
+    "referred": 50,
+    "wrong_accepted": 1
+   },
+   "0.80": {
+    "referred": 105,
+    "wrong_accepted": 0
+   },
+   "0.90": {
+    "referred": 244,
+    "wrong_accepted": 0
+   },
+   "rows": 670
+  },
+  "test": {
+   "0.00": {
+    "referred": 0,
+    "wrong_accepted": 2
+   },
+   "0.50": {
+    "referred": 1,
+    "wrong_accepted": 1
+   },
+   "0.60": {
+    "referred": 5,
+    "wrong_accepted": 0
+   },
+   "0.70": {
+    "referred": 13,
+    "wrong_accepted": 0
+   },
+   "0.80": {
+    "referred": 24,
+    "wrong_accepted": 0
+   },
+   "0.90": {
+    "referred": 40,
+    "wrong_accepted": 0
+   },
+   "rows": 168
+  }
+ },
+ "gate_test": {
+  "rows": 168,
+  "accepted_confidence_only": 155,
+  "accepted_full_rule": 147,
+  "answers": {
+   "Car": 88,
+   "Bus": 43,
+   "Van": 37
+  },
+  "wrong": 2,
+  "wrong_accepted": 0
+ },
+ "gate_odd_rows": {
+  "rows": 8,
+  "accepted_confidence_only": 8,
+  "accepted_full_rule": 0,
+  "answers": {
+   "Car": 8
+  }
+ },
+ "unseen": {
+  "van": {
+   "rows": 193,
+   "accepted_confidence_only": 145,
+   "accepted_full_rule": 77,
+   "answers": {
+    "Car": 107,
+    "Bus": 86
+   }
+  },
+  "bus": {
+   "rows": 216,
+   "accepted_confidence_only": 137,
+   "accepted_full_rule": 37,
+   "answers": {
+    "Car": 164,
+    "Van": 52
+   }
+  }
+ },
+ "doubtful_actual": "van"
+}
